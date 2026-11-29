@@ -24,7 +24,7 @@ zephyr_library_sources(
 set(DRIP_LOCAL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/libdrip)
 if(EXISTS ${DRIP_LOCAL_DIR}/CMakeLists.txt)
     zephyr_include_directories(${DRIP_LOCAL_DIR}/include)
-    zephyr_compile_definitions(RID_HAVE_LIBDRIP)
+    zephyr_compile_definitions(RID_ENABLE_DRIP)
     zephyr_library_sources(
         ${DRIP_LOCAL_DIR}/src/det.c
         ${DRIP_LOCAL_DIR}/src/error.c
