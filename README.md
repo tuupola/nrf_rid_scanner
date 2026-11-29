@@ -7,10 +7,14 @@ support is provided by [libdrip](https://github.com/tuupola/libdrip).
 
 ## Build
 
-Download the code.
+Download the code and make sure are running the SDK shell.
 
 ```
 $ git clone --recursive https://github.com/tuupola/nrf_rid_scanner.git
+$ cd nrf_rid_scanner
+$ nrfutil sdk-manager toolchain launch --ncs-version v3.5.0-preview4 --shell
+(v3.5.0-preview4) host% source ~/ncs/v3.5.0-preview4/zephyr/zephyr-env.sh
+(v3.5.0-preview4) host%
 ```
 
 ### XIAO
@@ -27,8 +31,6 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="2886", ATTR{idProduct}=="0068", MODE="0666"
 [XIAO nRF54LM20A](https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF54LM20A-p-6841.html) also needs recent NCS for building. Build and flash with `west`.
 
 ```
-$ nrfutil sdk-manager toolchain launch --ncs-version v3.5.0-preview4 --shell
-(v3.5.0-preview4) host% source ~/ncs/v3.5.0-preview4/zephyr/zephyr-env.sh
 (v3.5.0-preview4) host% west build -b xiao_nrf54lm20a/nrf54lm20a/cpuapp --pristine
 (v3.5.0-preview4) host% west flash
 ```
@@ -38,18 +40,15 @@ uses UF2 bootloader. Trigger it by double pressing reset. Then build and
 "flash" by copying the firmware to the boot disk.
 
 ```
-$ nrfutil sdk-manager toolchain launch --ncs-version v3.5.0-preview4 --shell
-
-(v3.5.0-preview4) host% source ~/ncs/v3.5.0-preview4/zephyr/zephyr-env.sh
 (v3.5.0-preview4) host% west build -b xiao_ble/nrf52840 --pristine
-(v3.5.0-preview4) moose% cp build/nrf_rid_scanner/zephyr/zephyr.uf2 /media/user/XIAO-BOOT
+(v3.5.0-preview4) host% cp build/nrf_rid_scanner/zephyr/zephyr.uf2 /media/user/XIAO-BOOT
 ```
 
 ## Nordic Semiconductor
 
 [nRF93M1-DK](https://www.nordicsemi.com/Products/Development-hardware/nRF93M1-DK)
 includes a [nRF54L15](https://www.nordicsemi.com/Products/nRF54L15) SoC which can
-run this scanner.
+run this code.
 
 ```
 (v3.5.0-preview4) host% west build -b nrf93m1dk/nrf54l15/cpuapp --pristine
