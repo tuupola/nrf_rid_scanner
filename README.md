@@ -45,6 +45,17 @@ $ nrfutil sdk-manager toolchain launch --ncs-version v3.5.0-preview4 --shell
 (v3.5.0-preview4) moose% cp build/nrf_rid_scanner/zephyr/zephyr.uf2 /media/user/XIAO-BOOT
 ```
 
+## Nordic Semiconductor
+
+[nRF93M1-DK](https://www.nordicsemi.com/Products/Development-hardware/nRF93M1-DK)
+includes a [nRF54L15](https://www.nordicsemi.com/Products/nRF54L15) SoC which can
+run this scanner.
+
+```
+(v3.5.0-preview4) host% west build -b nrf93m1dk/nrf54l15/cpuapp --pristine
+(v3.5.0-preview4) host% west flash
+```
+
 ## Connect
 
 Output when compiled with `CONFIG_RID_OUTPUT_JSON=y`.
