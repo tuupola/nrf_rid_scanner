@@ -129,6 +129,8 @@ int main(void) {
         return rc;
     }
 
+    /* Start passive scan on both 1M and Coded PHY. Uses 60 ms interval and */
+    /* 30 ms window i.e. constantly scans, just alternating between PHYs. */
     rc = bt_le_scan_start(BT_LE_SCAN_CODED_PASSIVE, callback);
     if (rc < 0) {
         LOG_ERR("Bluetooth LE scan start failed: %d", rc);
