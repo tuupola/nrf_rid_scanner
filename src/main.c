@@ -89,8 +89,12 @@ static void print_simple_csv(
     rid_message_type_t type = rid_message_get_type(message);
 
     printf(
-        "%lu,%s,%hhd,%hhu,%s\n", (unsigned long)k_uptime_get_32(), bt_addr_str(addr), rssi,
-        counter, rid_message_type_to_string(type)
+        "%u,%s,%hhd,%hhu,%s\n",
+        k_uptime_get_32(),
+        bt_addr_str(addr),
+        rssi,
+        counter,
+        rid_message_type_to_string(type)
     );
 }
 #endif
@@ -145,9 +149,18 @@ int main(void) {
         return rc;
     }
 
-    /* Start passive scan on both 1M and Coded PHY. Uses 60 ms interval and */
-    /* 30 ms window i.e. constantly scans, just alternating between PHYs. */
-    rc = bt_le_scan_start(BT_LE_SCAN_CODED_PASSIVE, callback);
+    /* Passive scan on both PHYs. 100 ms interval, 30 ms window on 1M and */
+    /* 70 ms window on Coded. Message packs are extended ads on Coded PHY. */
+    static const struct bt_le_scan_param scan_param = {
+        .type = BT_LE_SCAN_TYPE_PASSIVE,
+        .options = BT_LE_SCAN_OPT_CODED,
+        .interval = 0x00A0,
+        .window = 0x0030,
+        .interval_coded = 0x00A0,
+        .window_coded = 0x0070,
+    };
+
+    rc = bt_le_scan_start(&scan_param, callback);
     if (rc < 0) {
         LOG_ERR("Bluetooth LE scan start failed: %d", rc);
         return rc;
