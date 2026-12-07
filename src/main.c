@@ -82,6 +82,19 @@ static void print_csv(
 }
 #endif
 
+#if defined(CONFIG_RID_OUTPUT_SIMPLE_CSV)
+static void print_simple_csv(
+    const bt_addr_t *addr, int8_t rssi, uint8_t counter, const rid_message_t *message
+) {
+    rid_message_type_t type = rid_message_get_type(message);
+
+    printf(
+        "%lu,%s,%hhd,%hhu,%s\n", (unsigned long)k_uptime_get_32(), bt_addr_str(addr), rssi,
+        counter, rid_message_type_to_string(type)
+    );
+}
+#endif
+
 static void
 callback(const bt_addr_le_t *addr, int8_t rssi, uint8_t type, struct net_buf_simple *ad) {
     uint8_t counter;
@@ -111,6 +124,9 @@ callback(const bt_addr_le_t *addr, int8_t rssi, uint8_t type, struct net_buf_sim
 #endif
 #if defined(CONFIG_RID_OUTPUT_CSV)
     print_csv(&addr->a, rssi, counter, message);
+#endif
+#if defined(CONFIG_RID_OUTPUT_SIMPLE_CSV)
+    print_simple_csv(&addr->a, rssi, counter, message);
 #endif
 }
 
