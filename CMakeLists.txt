@@ -20,6 +20,10 @@ zephyr_library_sources(
     external/librid/src/version.c
 )
 
+# Needed for librid development only. Adds the commit hash to -dev release.
+include(${CMAKE_CURRENT_SOURCE_DIR}/external/librid/cmake/rid_add_version_commit.cmake)
+rid_add_version_commit(app)
+
 if(CONFIG_RID_OUTPUT_JSON)
   zephyr_compile_definitions(RID_ENABLE_JSON)
   zephyr_library_sources(external/librid/src/json.c)
