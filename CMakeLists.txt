@@ -44,4 +44,8 @@ if(EXISTS ${DRIP_LOCAL_DIR}/CMakeLists.txt)
         ${DRIP_LOCAL_DIR}/src/version.c
         ${DRIP_LOCAL_DIR}/src/wrapper.c
     )
+
+  # Needed for libdrip development only. Adds the commit hash to -dev release.
+  include(${DRIP_LOCAL_DIR}/cmake/drip_add_version_commit.cmake)
+  drip_add_version_commit(app)
 endif()
