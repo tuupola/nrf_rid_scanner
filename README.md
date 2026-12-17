@@ -28,12 +28,16 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2886", ATTRS{idProduct}=="0068", MODE="06
 SUBSYSTEM=="usb", ATTR{idVendor}=="2886", ATTR{idProduct}=="0068", MODE="0666"
 ```
 
+#### XIAO nRF54LM20A
+
 [XIAO nRF54LM20A](https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF54LM20A-p-6841.html) also needs recent NCS for building. Build and flash with `west`.
 
 ```
 (v3.5.0-preview4) host% west build -b xiao_nrf54lm20a/nrf54lm20a/cpuapp --pristine
 (v3.5.0-preview4) host% west flash
 ```
+
+#### XIAO nRF52840
 
 [XIAO nRF52840](https://www.seeedstudio.com/Seeed-XIAO-BLE-nRF52840-p-5201.html)
 uses UF2 bootloader. Trigger it by double pressing reset. Then build and
@@ -44,7 +48,9 @@ uses UF2 bootloader. Trigger it by double pressing reset. Then build and
 (v3.5.0-preview4) host% cp build/nrf_rid_scanner/zephyr/zephyr.uf2 /media/user/XIAO-BOOT
 ```
 
-## Nordic Semiconductor
+### Nordic Semiconductor
+
+#### nRF93M1-DK
 
 [nRF93M1-DK](https://www.nordicsemi.com/Products/Development-hardware/nRF93M1-DK)
 includes a [nRF54L15](https://www.nordicsemi.com/Products/nRF54L15) SoC which can
@@ -54,6 +60,8 @@ run this code.
 (v3.5.0-preview4) host% west build -b nrf93m1dk/nrf54l15/cpuapp --pristine
 (v3.5.0-preview4) host% west flash
 ```
+
+#### nRF52840 Dongle
 
 [nRF52840 Dongle](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle)
 with factory USB bootloader is flashed via DFU. Build with `west`.
