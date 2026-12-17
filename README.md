@@ -17,6 +17,45 @@ $ nrfutil sdk-manager toolchain launch --ncs-version v3.5.0-preview4 --shell
 (v3.5.0-preview4) host%
 ```
 
+### Nordic Semiconductor
+
+For flashing some boards need the `nrf5sdk-tools`.
+
+```
+$ nrfutil install nrf5sdk-tools
+```
+
+#### nRF93M1-DK
+
+[nRF93M1-DK](https://www.nordicsemi.com/Products/Development-hardware/nRF93M1-DK)
+includes a [nRF54L15](https://www.nordicsemi.com/Products/nRF54L15) SoC which can
+run this code.
+
+```
+(v3.5.0-preview4) host% west build -b nrf93m1dk/nrf54l15/cpuapp --pristine
+(v3.5.0-preview4) host% west flash
+```
+
+#### nRF52840 Dongle
+
+[nRF52840 Dongle](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle)
+with factory USB bootloader is flashed via DFU. Build with `west`.
+
+```
+(v3.5.0-preview4) host% west build -b nrf52840dongle/nrf52840 --pristine
+```
+
+Then press reset to enter DFU mode. Wait for red led to blink and flash with
+`nrfutil`. Run this in the normal shell and not the SDK shell.
+
+```
+$ nrfutil nrf5sdk-tools pkg generate \
+    --hw-version 52 --sd-req=0x00 \
+    --application build/nrf_rid_scanner/zephyr/zephyr.hex \
+    --application-version 1 firmware.zip
+$ nrfutil nrf5sdk-tools dfu usb-serial -pkg firmware.zip -p /dev/ttyACM0
+```
+
 ### XIAO
 
 For flashing you might need these udev rules.
@@ -46,40 +85,6 @@ uses UF2 bootloader. Trigger it by double pressing reset. Then build and
 ```
 (v3.5.0-preview4) host% west build -b xiao_ble/nrf52840 --pristine
 (v3.5.0-preview4) host% cp build/nrf_rid_scanner/zephyr/zephyr.uf2 /media/user/XIAO-BOOT
-```
-
-### Nordic Semiconductor
-
-#### nRF93M1-DK
-
-[nRF93M1-DK](https://www.nordicsemi.com/Products/Development-hardware/nRF93M1-DK)
-includes a [nRF54L15](https://www.nordicsemi.com/Products/nRF54L15) SoC which can
-run this code.
-
-```
-(v3.5.0-preview4) host% west build -b nrf93m1dk/nrf54l15/cpuapp --pristine
-(v3.5.0-preview4) host% west flash
-```
-
-#### nRF52840 Dongle
-
-[nRF52840 Dongle](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle)
-with factory USB bootloader is flashed via DFU. Build with `west`.
-
-```
-(v3.5.0-preview4) host% west build -b nrf52840dongle/nrf52840 --pristine
-```
-
-Then press reset to enter DFU mode. Wait for red led to blink and flash with
-`nrfutil`.
-
-```
-$ nrfutil install nrf5sdk-tools
-$ nrfutil nrf5sdk-tools pkg generate \
-    --hw-version 52 --sd-req=0x00 \
-    --application build/nrf_rid_scanner/zephyr/zephyr.hex \
-    --application-version 1 firmware.zip
-$ nrfutil nrf5sdk-tools dfu usb-serial -pkg firmware.zip -p /dev/ttyACM0
 ```
 
 ## Connect
