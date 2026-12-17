@@ -55,6 +55,25 @@ run this code.
 (v3.5.0-preview4) host% west flash
 ```
 
+[nRF52840 Dongle](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle)
+with factory USB bootloader is flashed via DFU. Build with `west`.
+
+```
+(v3.5.0-preview4) host% west build -b nrf52840dongle/nrf52840 --pristine
+```
+
+Then press reset to enter DFU mode. Wait for red led to blink and flash with
+`nrfutil`.
+
+```
+$ nrfutil install nrf5sdk-tools
+$ nrfutil nrf5sdk-tools pkg generate \
+    --hw-version 52 --sd-req=0x00 \
+    --application build/nrf_rid_scanner/zephyr/zephyr.hex \
+    --application-version 1 firmware.zip
+$ nrfutil nrf5sdk-tools dfu usb-serial -pkg firmware.zip -p /dev/ttyACM0
+```
+
 ## Connect
 
 Output when compiled with `CONFIG_RID_OUTPUT_JSON=y`.
@@ -118,6 +137,7 @@ $ rid 520046494E38376173747264676531326B3800000000000000 | jq
   "id_type": 0,
   "operator_id": "FIN87astrdge12k8"
 }
+
 ```
 
 Output when compiled with `CONFIG_RID_OUTPUT_SIMPLE_CSV=y`. This is mostly

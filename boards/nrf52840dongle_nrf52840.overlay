@@ -1,0 +1,4 @@
+/* Increase console TX FIFO size. */
+&board_cdc_acm_uart {
+	tx-fifo-size = <4096>;
+};
